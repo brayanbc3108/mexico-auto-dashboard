@@ -71,7 +71,7 @@ segments = st.sidebar.multiselect("Segment", sorted(sales["segment"].unique()),
 techs = st.sidebar.multiselect("Technology", list(TECH_COLORS), default=list(TECH_COLORS),
                                help="Steps 4 and 5: electrified sales.") or list(TECH_COLORS)
 states = st.sidebar.multiselect("State", sorted(ev["state"].unique()),
-                                help="Step 4 shows only these states, step 5 highlights them.")
+                                help="Step 4 shows only these states, step 5 shows them in red.")
 panel = st.sidebar.toggle("Only brands that reported every month", help=(
     "Brands join and leave INEGI's registry (MG joined in 2020, Chirey and Omoda left in "
     "2025, BYD never reports), which moves totals even when buyers did not change. This "
@@ -132,7 +132,7 @@ st.info(
     "new brands, they are moving to plug-in hybrids, and almost half of that demand sits in "
     "three states. The catch is that a lot of what sells here is shipped from China, and "
     "the January 2026 tariff makes that route more expensive. The six steps below show "
-    "why, one finding at a time.")
+    "why.")
 st.caption("⚠️ Coverage: BYD does not report to INEGI and several Chinese brands joined or "
            "left the registry, so Chinese-brand and electrified numbers are lower bounds. "
            "Step 6 shows who reports.")
@@ -161,8 +161,8 @@ fig.update_yaxes(range=[0, max(total.max(), 1) * 1.25], showticklabels=False)
 mark(style(fig, legend=False), MARKET_EVENTS, years)
 step(1, "The market is back, and bigger than before", fig,
      f"From {M} {y1}, buyers took home **{total[y1]:,.0f}** new light vehicles, "
-     f"{total[y1] / total[py] - 1:+.1%} against {py}. A new brand arrives in a market "
-     f"that is growing, not one that is shrinking.",
+     f"{total[y1] / total[py] - 1:+.1%} against {py}. A new brand would arrive in a market "
+     f"that is still growing.",
      f"Each bar covers {M} of that year, so years compare like with like. Grey bars are "
      f"the pandemic and chip shortage years.")
 
@@ -247,7 +247,7 @@ fig.update_xaxes(range=[0, top.max() * 1.2], showticklabels=False)
 step(5, "Almost half of that demand sits in three states", style(fig, legend=False),
      f"{', '.join(top3.index[:2])} and {top3.index[2]} buy **{top3.sum():.0f}%** of all "
      f"electrified cars in {y1}. A launch there reaches almost half the buyers with a "
-     f"small dealer network and lets chargers follow the customers.",
+     f"small dealer network, and chargers can go where the buyers already are.",
      f"Share of the selected technologies sold in {y1}, top 8 states. States you pick in "
      f"the filter are shown in red.")
 
@@ -256,7 +256,7 @@ st.subheader("6. One warning: the real numbers are bigger")
 st.warning(
     "BYD, one of the largest electric car sellers in Mexico, does not report to INEGI, "
     "and Chirey and Omoda stopped reporting in March 2025. Every Chinese-brand and "
-    "electrified number above is a floor, not a ceiling. The competition the client will "
+    "electrified number above is a minimum. The competition the client will "
     "face is stronger than the registry shows.", icon="⚠️")
 c = cov[(cov["first_month"] >= "2017-01-01") | (~cov["still_reporting"] & (cov["last_month"] >= "2019-01-01"))]
 fig = px.timeline(c, x_start="first_month", x_end="last_month", y="brand",
